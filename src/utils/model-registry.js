@@ -14,22 +14,10 @@
  */
 const BUILTIN_META = {
   "yolo26n": { task: "detect", numClasses: 80, nmsPolicy: "forced-off" },
-  "yolo26s": { task: "detect", numClasses: 80, nmsPolicy: "forced-off" },
-  "yolo12n": { task: "detect", numClasses: 80, nmsPolicy: "forced-on" },
-  "yolo12s": { task: "detect", numClasses: 80, nmsPolicy: "forced-on" },
-  "yolo11n": { task: "detect", numClasses: 80, nmsPolicy: "forced-on" },
-  "yolo11s": { task: "detect", numClasses: 80, nmsPolicy: "forced-on" },
-  "cropweed-折木": { task: "detect", numClasses: 2, nmsPolicy: "forced-on" },
 
   "yolo26n-pose": { task: "pose", numClasses: 1, nmsPolicy: "forced-off" },
-  "yolo26s-pose": { task: "pose", numClasses: 1, nmsPolicy: "forced-off" },
-  "yolo11n-pose": { task: "pose", numClasses: 1, nmsPolicy: "forced-on" },
-  "yolo11s-pose": { task: "pose", numClasses: 1, nmsPolicy: "forced-on" },
 
   "yolo26n-seg": { task: "seg", numClasses: 80, nmsPolicy: "forced-off" },
-  "yolo26s-seg": { task: "seg", numClasses: 80, nmsPolicy: "forced-off" },
-  "yolo11n-seg": { task: "seg", numClasses: 80, nmsPolicy: "forced-on" },
-  "yolo11s-seg": { task: "seg", numClasses: 80, nmsPolicy: "forced-on" },
 };
 
 /** 内置模型名称列表（按任务自动分组） */
