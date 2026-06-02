@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/* Tailwind v4: use data-theme attribute for dark mode */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ═══════════════════════════════════════════════
+   Theme: CSS Variables
+   深色 → 默认 (data-theme="dark")
+   浅色 → data-theme="light"
+   ═══════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════
+   Theme: CSS Variables
+   深色 → :root / [data-theme="dark"]（默认）
+   浅色 → [data-theme="light"]
+   ═══════════════════════════════════════════════ */
+
+:root,
+:root[data-theme="dark"] {
+  --color-bg-root: #1a1a2e;
+  --color-bg-app: #1a1a2e;
+  --color-bg-status: #0f0f1a;
+  --color-bg-status-busy: #3b0a0a;
+  --color-bg-right: #12121f;
+  --color-bg-section: rgba(55, 65, 81, 0.3);
+  --color-bg-input: #1f2937;
+  --color-bg-btn-secondary: #374151;
+
+  --color-border: #2a2a3e;
+  --color-border-section: rgba(75, 85, 99, 0.3);
+  --color-border-input: #4b5563;
+  --color-border-busy: #7f1d1d;
+
+  --color-text: rgba(255, 255, 255, 0.87);
+  --color-text-heading: #f3f4f6;
+  --color-text-body: #e5e7eb;
+  --color-text-muted: #9ca3af;
+  --color-text-dim: #6b7280;
+
+  --color-overlay: rgba(0, 0, 0, 0.45);
+  --color-divider: #2a2a3e;
+  --color-divider-hover: #7c3aed;
+  --color-log-divider: rgba(75, 85, 99, 0.2);
+  --color-log-latest-bg: rgba(139, 92, 246, 0.08);
+
+  --color-statusbar-hover: #181830;
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --color-bg-root: #f3f4f6;
+  --color-bg-app: #f9fafb;
+  --color-bg-status: #e5e7eb;
+  --color-bg-status-busy: #fee2e2;
+  --color-bg-right: #ffffff;
+  --color-bg-section: rgba(243, 244, 246, 0.8);
+  --color-bg-input: #ffffff;
+  --color-bg-btn-secondary: #e5e7eb;
+
+  --color-border: #d1d5db;
+  --color-border-section: rgba(209, 213, 219, 0.8);
+  --color-border-input: #d1d5db;
+  --color-border-busy: #fca5a5;
+
+  --color-text: #1f2937;
+  --color-text-heading: #111827;
+  --color-text-body: #374151;
+  --color-text-muted: #6b7280;
+  --color-text-dim: #9ca3af;
+
+  --color-overlay: rgba(0, 0, 0, 0.3);
+  --color-divider: #d1d5db;
+  --color-divider-hover: #7c3aed;
+  --color-log-divider: rgba(209, 213, 219, 0.6);
+  --color-log-latest-bg: rgba(139, 92, 246, 0.08);
+
+  --color-statusbar-hover: #e5e7eb;
+
+  color-scheme: light;
+}
+
+:root {
+  color: var(--color-text);
+  background-color: var(--color-bg-root);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  @apply leading-relaxed tracking-wide font-bold;
+}
+
