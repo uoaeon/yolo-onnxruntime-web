@@ -1,0 +1,734 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════
+   Global
+   ═══════════════════════════════════════════════ */
+
+/* Mobile-first button styles */
+.btn-primary {
+  @apply bg-violet-600 text-white font-medium 
+    py-2 px-3 
+    rounded-md
+    text-sm
+    transition-all duration-300 ease-in-out hover:bg-violet-700 
+    focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 
+    active:bg-violet-800 shadow-md
+    disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-violet-600
+    disabled:active:bg-violet-600 disabled:shadow-none;
+}
+
+.btn-secondary {
+  @apply bg-gray-700 text-white font-medium 
+    py-2 px-3 
+    rounded-md
+    text-sm
+    transition-all duration-300 ease-in-out hover:bg-gray-600 
+    focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 
+    active:bg-gray-800 shadow-md
+    disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-gray-700
+    disabled:active:bg-gray-700 disabled:shadow-none;
+}
+
+.btn-danger {
+  @apply bg-red-600 text-white font-medium 
+    py-2 px-3 
+    rounded-md
+    text-sm
+    transition-all duration-300 ease-in-out hover:bg-red-700 
+    focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 
+    active:bg-red-800 shadow-md
+    disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-red-600
+    disabled:active:bg-red-600 disabled:shadow-none;
+}
+
+.container {
+  @apply transition-all duration-300 ease-in-out;
+}
+
+/* ═══════════════════════════════════════════════
+   Animations
+   ═══════════════════════════════════════════════ */
+@keyframes textLoading {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes details-show {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-text-loading {
+  animation: textLoading 1.5s ease-in-out infinite;
+  display: inline-block;
+}
+
+.animate-details-show {
+  animation: details-show 300ms ease-in-out;
+}
+
+/* ── Button shrink animation: centered → squished ── */
+@keyframes btnShrinkIn {
+  from {
+    padding: 12px 20px;      /* py-3 px-5 */
+    border-radius: 12px;     /* rounded-xl */
+    font-size: 14px;         /* text-sm */
+    font-weight: 700;        /* font-bold */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  }
+  to {
+    padding: 4px 8px;        /* py-1 px-2 */
+    border-radius: 6px;      /* rounded-md */
+    font-size: 11px;         /* text-[11px] */
+    font-weight: 500;        /* font-medium */
+    box-shadow: none;
+  }
+}
+
+.controls-btn.animate-shrink {
+  animation: btnShrinkIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@media (max-width: 480px) {
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger {
+    @apply py-1.5 px-2 text-xs;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   App Root — full viewport
+   ═══════════════════════════════════════════════ */
+.app-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--color-bg-app);
+}
+
+/* ═══════════════════════════════════════════════
+   Status Bar — thin top strip
+   ═══════════════════════════════════════════════ */
+.status-bar {
+  flex: 0 0 auto;
+  height: 28px;
+  background: var(--color-bg-status);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  user-select: none;
+  z-index: 210;
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+/* ── red-hot busy state ── */
+.status-bar-busy {
+  background: var(--color-bg-status-busy);
+  border-bottom-color: var(--color-border-busy);
+}
+
+.status-bar-inner-busy {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(239, 68, 68, 0.3);
+  border-top-color: #ef4444;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.status-bar-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  gap: 12px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   Split Container
+   ═══════════════════════════════════════════════ */
+.split-container {
+  flex: 1 1 0;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   Left Panel — preview + controls
+   ═══════════════════════════════════════════════ */
+.split-left {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-bg-app);
+}
+
+.split-left.no-preview {
+  justify-content: center;
+  align-items: center;
+}
+
+/* ═══════════════════════════════════════════════
+   Preview Area
+   ═══════════════════════════════════════════════ */
+.preview-area {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.split-left.no-preview .preview-area {
+  flex: 0 0 auto;
+  margin-bottom: 24px;
+}
+
+.preview-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  background: var(--color-bg-status);
+  border: 1px solid var(--color-border);
+}
+
+.preview-empty {
+  text-align: center;
+  padding: 24px;
+}
+
+.preview-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.preview-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.preview-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  object-fit: contain;
+}
+
+/* ═══════════════════════════════════════════════
+   Controls Bar — at bottom of left panel
+   ═══════════════════════════════════════════════ */
+.controls-bar {
+  flex: 0 0 auto;
+}
+
+/* Centered — no preview, big buttons, natural flex flow */
+.controls-centered {
+  flex: 0 0 auto;
+  background: transparent;
+  border-top: 1px solid transparent;
+  padding: 6px 8px;
+  transition: background 0.35s, border-color 0.35s;
+}
+
+.controls-centered .controls-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Squished — preview active, compact below */
+.controls-squished {
+  padding: 6px 8px;
+  background: var(--color-bg-status);
+  border-top: 1px solid var(--color-border);
+  transition: background 0.35s, border-color 0.35s;
+}
+
+.controls-squished .controls-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ═══════════════════════════════════════════════
+   Split Divider — draggable handle (8px total, 4px visual)
+   ═══════════════════════════════════════════════ */
+.split-divider {
+  flex: 0 0 8px;
+  cursor: col-resize;
+  position: relative;
+  z-index: 50;
+  padding: 0 2px;
+  background-clip: content-box;
+  background-color: var(--color-divider);
+  transition: background-color 0.15s;
+}
+
+.split-divider:hover,
+.split-divider:active {
+  background-color: var(--color-divider-hover);
+}
+
+/* ═══════════════════════════════════════════════
+   Right Panel — settings
+   ═══════════════════════════════════════════════ */
+.split-right {
+  flex: 0 0 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--color-bg-right);
+  border-left: 1px solid var(--color-border);
+  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+}
+
+/* 拖拽时关闭过渡，即时跟随鼠标 */
+.is-dragging .split-right {
+  transition: none;
+}
+
+.split-right-hidden {
+  width: 0 !important;
+  overflow: hidden;
+  opacity: 0;
+  border-left: none;
+}
+
+/* overlay mode: settings panel covers preview area */
+.split-right-overlay {
+  position: fixed !important;
+  top: 28px !important;
+  right: 0;
+  bottom: 0;
+  width: 320px !important;
+  max-width: 100vw;
+  z-index: 200;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.6);
+  animation: slideInRight 0.25s ease;
+  transition: none;                     /* ← 加这行，禁用 flex 宽度过渡 */
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes slideOutRight {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+.split-right-overlay-closing {
+  animation: slideOutRight 0.25s ease forwards !important;
+}
+
+/* dimmed overlay behind settings */
+.settings-overlay {
+  position: fixed;
+  inset: 28px 0 0 0;
+  background: var(--color-overlay);
+  z-index: 150;
+  animation: fadeIn 0.2s ease;
+}
+
+.settings-overlay-closing {
+  animation: fadeOut 0.25s ease forwards !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════
+   Status bar — overlay mode (back arrow + clickable)
+   ═══════════════════════════════════════════════ */
+.status-bar-overlay {
+  cursor: pointer;
+}
+
+.status-bar-overlay:hover {
+  background: var(--color-statusbar-hover);
+}
+
+/* ═══════════════════════════════════════════════
+   Settings Panel inside right panel
+   ═══════════════════════════════════════════════ */
+.settings-panel {
+  padding: 16px;
+  min-width: 260px;
+  color: var(--color-text-body);
+}
+
+.settings-panel h2,
+.settings-panel h3 {
+  color: var(--color-text-heading);
+}
+
+.settings-panel .section {
+  background: var(--color-bg-section);
+  border-radius: 8px;
+  padding: 12px;
+  border: 1px solid var(--color-border-section);
+  margin-bottom: 12px;
+}
+
+.settings-panel .label {
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.settings-panel .input {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 12px;
+  border-radius: 6px;
+  background: var(--color-bg-input);
+  color: var(--color-text-body);
+  border: 1px solid var(--color-border-input);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.settings-panel .input:focus {
+  border-color: #8b5cf6;
+}
+
+/* Scrollbar styling for settings panel */
+.split-right::-webkit-scrollbar {
+  width: 4px;
+}
+
+.split-right::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.split-right::-webkit-scrollbar-thumb {
+  background: var(--color-bg-btn-secondary);
+  border-radius: 2px;
+}
+
+.split-right::-webkit-scrollbar-thumb:hover {
+  background: var(--color-border-input);
+}
+
+/* ═══════════════════════════════════════════════
+   Responsive
+   ═══════════════════════════════════════════════ */
+
+/* Auto-hide right panel when screen is too narrow */
+@media (max-width: 680px) {
+  .split-divider {
+    display: none;
+  }
+}
+
+/* Tiny screens — even more compact */
+@media (max-width: 400px) {
+  .status-bar-inner {
+    padding: 0 6px;
+    gap: 4px;
+  }
+
+  .status-bar-inner .text-\[11px\] {
+    font-size: 9px;
+  }
+
+  .controls-squished {
+    padding: 4px 4px;
+  }
+
+  .controls-squished .controls-row {
+    gap: 3px;
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   Log Area — inside settings panel
+   ═══════════════════════════════════════════════ */
+.log-area {
+  margin-top: 16px;
+  border-top: 1px solid var(--color-border-input);
+  padding-top: 12px;
+}
+
+.log-area h3 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.log-list {
+  max-height: 140px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  font-size: 11px;
+  font-family: ui-monospace, monospace;
+  line-height: 1.5;
+}
+
+.log-entry {
+  padding: 2px 0;
+  border-bottom: 1px solid var(--color-log-divider);
+  color: var(--color-text-muted);
+  display: flex;
+  gap: 6px;
+}
+
+.log-entry .log-time {
+  color: var(--color-text-dim);
+  flex-shrink: 0;
+}
+
+.log-entry .log-msg {
+  color: var(--color-text-body);
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+/* 最新一条日志高亮 */
+.log-entry-latest {
+  background: var(--color-log-latest-bg);
+  border-radius: 4px;
+  padding: 2px 4px;
+  margin: 0 -4px;
+}
+
+.log-entry-latest .log-time {
+  color: var(--color-log-latest-time, #a78bfa);
+}
+
+.log-entry-latest .log-msg {
+  color: var(--color-log-latest-msg, #e9d5ff);
+  font-weight: 700;
+}
+
+:root[data-theme="light"] {
+  --color-log-latest-time: #7c3aed;
+  --color-log-latest-msg: #5b21b6;
+}
+
+/* 旧日志变灰 */
+.log-entry:not(.log-entry-latest) .log-msg {
+  color: var(--color-text-muted);
+}
+
+/* ═══════════════════════════════════════════════
+   Light Mode Overrides (Tailwind classes → light colors)
+   ═══════════════════════════════════════════════ */
+
+/* ── Settings Panel ── */
+:root[data-theme="light"] .settings-panel h2,
+:root[data-theme="light"] .settings-panel h3 {
+  color: #111827;
+}
+:root[data-theme="light"] .settings-panel .text-white { color: #111827; }
+:root[data-theme="light"] .settings-panel .text-gray-100 { color: #1f2937; }
+:root[data-theme="light"] .settings-panel .text-gray-200 { color: #374151; }
+:root[data-theme="light"] .settings-panel .text-gray-300 { color: #4b5563; }
+:root[data-theme="light"] .settings-panel .text-gray-400 { color: #374151; }
+:root[data-theme="light"] .settings-panel .text-gray-500 { color: #6b7280; }
+:root[data-theme="light"] .settings-panel .border-gray-700 { border-color: #d1d5db; }
+:root[data-theme="light"] .settings-panel .border-gray-600\/50 { border-color: rgba(156, 163, 175, 0.5); }
+:root[data-theme="light"] .settings-panel .bg-gray-700\/50 { background: rgba(229, 231, 235, 0.55); }
+:root[data-theme="light"] .settings-panel .bg-gray-800 { background: #f3f4f6; }
+:root[data-theme="light"] .settings-panel .bg-gray-900\/50 { background: rgba(243, 244, 246, 0.8); }
+:root[data-theme="light"] .settings-panel .placeholder-gray-500::placeholder { color: #9ca3af; }
+:root[data-theme="light"] .settings-panel select,
+:root[data-theme="light"] .settings-panel input { color: #1f2937; }
+
+/* ── Light mode: Settings Panel hover ── */
+:root[data-theme="light"] .settings-panel .hover\:bg-gray-700\/50:hover { background: rgba(179, 184, 194, 0.7); }
+:root[data-theme="light"] .settings-panel .hover\:bg-gray-700:hover { background: #9ca3af; }
+:root[data-theme="light"] .settings-panel .hover\:text-white:hover { color: #111827; }
+:root[data-theme="light"] .settings-panel .hover\:text-violet-300:hover { color: #5b21b6; }
+:root[data-theme="light"] .settings-panel .hover\:text-violet-400:hover { color: #6d28d9; }
+:root[data-theme="light"] .settings-panel .hover\:bg-violet-500\/10:hover { background: rgba(139, 92, 246, 0.15); }
+:root[data-theme="light"] .settings-panel .hover\:bg-violet-500\/5:hover { background: rgba(139, 92, 246, 0.08); }
+:root[data-theme="light"] .settings-panel .hover\:bg-red-500\/10:hover { background: rgba(220, 38, 38, 0.12); }
+:root[data-theme="light"] .settings-panel .hover\:bg-red-500\/20:hover { background: rgba(220, 38, 38, 0.18); }
+:root[data-theme="light"] .settings-panel .hover\:text-red-400:hover { color: #b91c1c; }
+
+/* ── Status Bar ── */
+:root[data-theme="light"] .status-bar .text-gray-300 { color: #374151; }
+:root[data-theme="light"] .status-bar .text-gray-500 { color: #6b7280; }
+:root[data-theme="light"] .status-bar .text-gray-600 { color: #9ca3af; }
+:root[data-theme="light"] .status-bar .text-gray-200 { color: #111827; }
+:root[data-theme="light"] .status-bar .bg-gray-700 { background: #d1d5db; }
+:root[data-theme="light"] .status-bar-busy .text-red-200 { color: #991b1b; }
+:root[data-theme="light"] .preview-badge :is(span, .text-gray-300, .text-gray-200) { color: #374151 !important; }
+
+/* ── ControlsBar ── */
+:root[data-theme="light"] .controls-btn { color: #374151; }
+:root[data-theme="light"] .controls-btn:hover:not(.bg-violet-500\/10) { color: #111827; }
+:root[data-theme="light"] .controls-bar .bg-gray-700\/30,
+:root[data-theme="light"] .controls-bar .bg-gray-700\/50 { background: rgba(229, 231, 235, 0.7); }
+:root[data-theme="light"] .controls-bar .bg-gray-700,
+:root[data-theme="light"] .controls-bar .hover\:bg-gray-700:hover { background: rgba(209, 213, 219, 0.8); }
+:root[data-theme="light"] .controls-bar .bg-gray-800 { background: #e5e7eb; }
+:root[data-theme="light"] .controls-bar .text-gray-100 { color: #1f2937; }
+:root[data-theme="light"] .controls-bar .text-gray-300 { color: #374151; }
+:root[data-theme="light"] .controls-bar .text-gray-400 { color: #6b7280; }
+:root[data-theme="light"] .controls-bar .border-gray-600 { border-color: #d1d5db; }
+:root[data-theme="light"] .controls-bar .border-gray-600\/30 { border-color: rgba(209, 213, 219, 0.5); }
+:root[data-theme="light"] .controls-bar .hover\:text-violet-300:hover { color: #7c3aed; }
+:root[data-theme="light"] .controls-bar .hover\:bg-violet-500\/20:hover { background: rgba(139, 92, 246, 0.18); }
+:root[data-theme="light"] .controls-bar .hover\:border-gray-500:hover { border-color: #9ca3af; }
+:root[data-theme="light"] .controls-bar .hover\:border-violet-500\/40:hover { border-color: rgba(139, 92, 246, 0.4); }
+:root[data-theme="light"] .controls-bar .hover\:border-violet-500\/60:hover { border-color: rgba(139, 92, 246, 0.5); }
+:root[data-theme="light"] .controls-bar .hover\:shadow-violet-500\/10:hover { --tw-shadow-color: rgba(139, 92, 246, 0.15); }
+
+/* ── ModelStatus ── */
+:root[data-theme="light"] .status-bar-busy .status-spinner { border-color: rgba(220, 38, 38, 0.2); border-top-color: #dc2626; }
+:root[data-theme="light"] .status-bar .bg-gray-500 { background: #9ca3af; }
+
+
+
+/* ── Light mode: ClassesEditor & Upload Model dialogs ── */
+/* ═══ Dialog light mode — selector tied to z-[250] ═══ */
+:root[data-theme="light"] .fixed.inset-0.z-\[250\].flex > [class*="bg-gray-900"] {
+  background: #ffffff;
+  border-color: #d1d5db;
+}
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .border-gray-700 { border-color: #e5e7eb; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .text-white { color: #111827; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .text-gray-100 { color: #1f2937; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .text-gray-200 { color: #374151; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .text-gray-300 { color: #374151; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .text-gray-400 { color: #6b7280; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .text-gray-500 { color: #9ca3af; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .text-violet-200 { color: #6d28d9; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .text-amber-400 { color: #b45309; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .bg-gray-700 { background: #e5e7eb; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .bg-gray-800 { background: #f3f4f6; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .bg-gray-900 { background: #f9fafb; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .bg-gray-700\/50 { background: rgba(229, 231, 235, 0.7); }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .bg-amber-500\/10 { background: rgba(180, 83, 9, 0.1); }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .bg-violet-500\/10 { background: rgba(139, 92, 246, 0.12); }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .bg-violet-500\/20 { background: rgba(139, 92, 246, 0.18); }
+/* dialog violet/amber button: keep white text on colored bg */
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .bg-violet-600 { color: #fff !important; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .bg-violet-600:hover { color: #fff !important; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .bg-amber-500\/10 > .text-amber-400 { color: #b45309; }
+/* dialog hovers */
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .hover\:bg-gray-700:hover { background: #d1d5db; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .hover\:bg-gray-800:hover { background: #e5e7eb; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .hover\:bg-gray-800\/50:hover { background: rgba(229, 231, 235, 0.6); }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .hover\:text-white:hover { color: #111827; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .hover\:bg-violet-500:hover { background: #7c3aed; color: #fff !important; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .hover\:bg-amber-500\/20:hover { background: rgba(180, 83, 9, 0.18); }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .hover\:border-violet-500:hover { border-color: #7c3aed; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .hover\:bg-violet-500\/20:hover { background: rgba(139, 92, 246, 0.22); }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .hover\:bg-violet-500\/10:hover { background: rgba(139, 92, 246, 0.15); }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .hover\:text-violet-400:hover { color: #6d28d9; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .hover\:text-red-400:hover { color: #b91c1c; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .hover\:bg-red-500\/10:hover { background: rgba(220, 38, 38, 0.12); }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .hover\:bg-red-500\/20:hover { background: rgba(220, 38, 38, 0.18); }
+/* borders */
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .border-gray-500 { border-color: #9ca3af; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .border-gray-600 { border-color: #d1d5db; }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .border-gray-600\/50 { border-color: rgba(209, 213, 219, 0.5); }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .border-amber-500\/20 { border-color: rgba(180, 83, 9, 0.2); }
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .border-dashed { border-style: dashed; }
+/* fix divide line */
+:root[data-theme="light"] .fixed.inset-0.z-\[250\] .divide-gray-800 > * {
+  border-color: #e5e7eb !important;
+}
+
+/* ── Light mode: Add Model / violet-colored buttons (more saturation) ── */
+:root[data-theme="light"] .settings-panel .bg-violet-500\/10 {
+  background: rgba(139, 92, 246, 0.12);
+}
+:root[data-theme="light"] .settings-panel .text-violet-400 {
+  color: #6d28d9;
+}
+:root[data-theme="light"] .settings-panel .hover\:bg-violet-500\/20:hover {
+  background: rgba(139, 92, 246, 0.22);
+}
+
+/* ── Light mode: class filter grid ── */
+:root[data-theme="light"] .settings-panel .bg-gray-800 { background: #f3f4f6; }
+:root[data-theme="light"] .settings-panel .bg-gray-800\/50 { background: rgba(243, 244, 246, 0.6); }
+:root[data-theme="light"] .settings-panel .bg-gray-700 { background: #e5e7eb; }
+:root[data-theme="light"] .settings-panel .border-gray-600 { border-color: #d1d5db; }
+:root[data-theme="light"] .settings-panel .hover\:bg-gray-700\/70:hover { background: rgba(209, 213, 219, 0.7); }
+:root[data-theme="light"] .settings-panel .text-gray-100 { color: #1f2937; }
+:root[data-theme="light"] .settings-panel .text-gray-500 { color: #9ca3af; }
+
+/* ── Light mode: slider track (needs darker bg than section container) ── */
+:root[data-theme="light"] .settings-panel input[type="range"] {
+  background: #c7cdd4;
+}
+
