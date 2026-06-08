@@ -14,6 +14,7 @@
  */
 const BUILTIN_META = {
   "yolo26n": { task: "detect", numClasses: 80, nmsPolicy: "forced-off" },
+  "mask-glass@uoaeon": { task: "detect", numClasses: 4, nmsPolicy: "forced-off" },
 
   "yolo26n-pose": { task: "pose", numClasses: 1, nmsPolicy: "forced-off" },
 
