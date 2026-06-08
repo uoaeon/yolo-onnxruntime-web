@@ -81,8 +81,8 @@ const translations = {
 
     // ─── ModelStatus.jsx ───────────────────────────
     "Performance Metrics": "性能指标",
-    "Warm Up Time": "预热时间",
-    "Inference Time": "推理时间",
+    "Warm Up Time": "加载",
+    "Inference Time": "推理",
     ms: "毫秒",
     "STATUS:": "状态：",
     "System is": "系统",
@@ -232,8 +232,8 @@ const translations = {
 
     // ─── ModelStatus.jsx (en) ──────────────────────
     "Performance Metrics": "Performance Metrics",
-    "Warm Up Time": "Warm Up Time",
-    "Inference Time": "Inference Time",
+    "Warm Up Time": "Loading",
+    "Inference Time": "Inference",
     ms: "ms",
     "STATUS:": "STATUS:",
     "System is": "System is",
